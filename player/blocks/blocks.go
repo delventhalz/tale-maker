@@ -23,12 +23,12 @@ const (
 
 func (bt BlockType) String() string {
 	switch bt {
-	case INVALID: return "Invalid Block"
-	case END_OF_BLOCKS: return "End of Blocks"
-	case START: return "Start Block"
-	case INPUT: return "Input Block"
-	case STATE: return "State Block"
-	default: return "Invalid Block Value!"
+	case INVALID: return "INVALID"
+	case END_OF_BLOCKS: return "END_OF_BLOCKS"
+	case START: return "START"
+	case INPUT: return "INPUT"
+	case STATE: return "STATE"
+	default: return "UNKNOWN"
 	}
 }
 
