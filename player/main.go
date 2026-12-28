@@ -42,8 +42,28 @@ func streamTaleFile(absTalePath string, blockChan chan blocks.Block) {
 	blockChan <- block
 }
 
+func printBlock(block blocks.Block, depth int) {
+	indent := ""
+	for i := 0; i < depth; i += 1 {
+		indent += "    "
+	}
+
+	fmt.Printf("%s%v\n", indent, block.Type)
+
+	indent += "    "
+	fmt.Printf("%sHeader: %v\n", indent, block.Header)
+	fmt.Printf("%sBody: %v\n", indent, block.Body)
+	fmt.Printf("%sChildren:\n", indent)
+
+	for _, child := range block.ChildBlocks {
+		printBlock(child, depth + 2)
+	}
+
+	fmt.Printf("\n")
+}
+
 func main() {
-	pwd, err := os.Getwd()
+	cwd, err := os.Getwd()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -53,7 +73,7 @@ func main() {
 	for _, arg := range os.Args[1:] {
 		absPath := arg
 		if !path.IsAbs(absPath) {
-			absPath = path.Join(pwd, absPath)
+			absPath = path.Join(cwd, absPath)
 		}
 
 		switch path.Ext(absPath) {
@@ -67,7 +87,7 @@ func main() {
 	}
 
 	if len(dirPaths) == 0 && len(talePaths) == 0 {
-		dirPaths = append(dirPaths, pwd)
+		dirPaths = append(dirPaths, cwd)
 	}
 
 	for _, dirPath := range dirPaths {
@@ -87,7 +107,7 @@ func main() {
 	var streamedBlocks []blocks.Block
 
 	for doneCount := 0; doneCount < len(talePaths); {
-		block :=  <-blockChan
+		block := <-blockChan
 
 		if block.Type == blocks.END_OF_BLOCKS {
 			doneCount += 1
@@ -96,5 +116,7 @@ func main() {
 		}
 	}
 
-	fmt.Printf("Blocks:\n%q\n", streamedBlocks)
+	for _, block := range streamedBlocks {
+		printBlock(block, 0)
+	}
 }

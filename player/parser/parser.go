@@ -27,12 +27,25 @@ func (p *Parser) atBlockEnd() bool {
 }
 
 func (p *Parser) atNestedBlockStart(depth int) bool {
-	return p.next.Type == tokens.INPUT_HEADER &&
-		depth > 0 &&
-		depth < len(p.next.Literal)
+	return depth > 0 &&
+		depth < len(p.next.Literal) &&
+		(p.next.Type == tokens.INPUT_HEADER || p.next.Type == tokens.STATE_HEADER)
 }
 
 func (p *Parser) parseInputHeader() []blocks.Expression {
+	var header []blocks.Expression
+	p.advance()
+
+	for p.next.Type != tokens.HEADER_END {
+		header = append(header, blocks.Expression{Token: p.next})
+		p.advance()
+	}
+
+	p.advance()
+	return header
+}
+
+func (p *Parser) parseStateHeader() []blocks.Expression {
 	var header []blocks.Expression
 	p.advance()
 
@@ -77,6 +90,12 @@ func (p *Parser) Next() blocks.Block {
 		depth = len(p.next.Literal)
 		block.Type = blocks.INPUT
 		block.Header = p.parseInputHeader()
+	}
+
+	if p.next.Type == tokens.STATE_HEADER {
+		depth = len(p.next.Literal)
+		block.Type = blocks.STATE
+		block.Header = p.parseStateHeader()
 	}
 
 	if block.Type == 0 && p.blockCount == 0 {

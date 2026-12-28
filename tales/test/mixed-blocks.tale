@@ -1,0 +1,37 @@
+{alias open "open pull 'throw wide'"}
+{alias unlock "unlock pick flip"}
+{alias extra "extra hard 'with effort'"}
+
+{set locked}
+{set stuck}
+
+Before you stands a door.
+
+
+> open >
+You open the door!
+
+== locked ==
+The handle won't budge. Looks like the lock is set.
+
+
+> unlock >
+You flip the lock. It clicks! {unset locked}
+
+== not locked ==
+You flip the lock again. It springs back into place. {set locked}
+
+
+= stuck =
+
+== not locked ==
+
+>>> open >>>
+You pull on the door. Although it is unlatched, it doesn't budge.
+
+Perhaps it needs some extra effort?
+
+>>>> extra >>>>
+You pull as hard as you can. The door comes unstuck!
+
+{unset stuck}
