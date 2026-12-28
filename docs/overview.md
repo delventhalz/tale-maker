@@ -553,7 +553,7 @@ Here comes my {b}MEGA{/b} move!
 
 ### chain
 
-Enclose around multiple "choice" actions to display text from each in series. The first "choice" without a condition or with a valid condition is displayed. Afterwards, if the same "chain" action is run again, it will ignore the previously made choice and instead select the next one.
+Enclose around multiple "choice" actions to display text from each in series. The first "choice" without a condition or with a valid condition is displayed. Afterwards, if the same "chain" action is run again, it will ignore any previously displayed choice and use the next valid one.
 
 ```
 {chain}
